@@ -1,6 +1,8 @@
 {
   "compilerOptions": {
     "jsx": "react-jsx",
+    "noEmit": true,
+    "types": ["vite/client"],
     "strict": true,
     "allowUnusedLabels": false,
     "allowUnreachableCode": false,

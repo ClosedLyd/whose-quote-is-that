@@ -1,15 +1,34 @@
-## Vite + TypeScript + React Template
+## Whose quote is that?
 
-This is a starter template for building React applications using [Vite](https://vitejs.dev/), [TypeScript](https://www.typescriptlang.org/), and [React](https://react.dev/).
+A quiz: guess whether each quote was said by a person or by someone else. Built from the [Vite + TypeScript + React template](https://github.com/ClosedLyd/vite-typescript-react-template).
 
-Has configured linting setup using [oxlint](https://oxc.rs/docs/guide/usage/linter.html)
+### Adding a person
 
-### Features
+Add a folder under `src/data/` with an `index.ts` and any images it uses:
 
-- Fast development with Vite
-- Type safety with TypeScript
-- Modern React setup
-- Fast linting and formatting
+```ts
+import type { PersonData } from "../../people";
+import source from "./source.webp";
+
+const alexSmith: PersonData = {
+  name: "Alex Smith",
+  intro: { title: "Who said it?", text: "Happy birthday!" },
+  outro: "Thanks for playing!",
+  quotes: [
+    {
+      text: "The quote",
+      isPerson: false,
+      saidBy: "Someone famous",
+      revealImage: source,
+      note: "Where it's from",
+    },
+  ],
+};
+
+export default alexSmith;
+```
+
+A person with no `quotes` is just their intro page.
 
 ### Getting Started
 
@@ -41,11 +60,10 @@ Has configured linting setup using [oxlint](https://oxc.rs/docs/guide/usage/lint
 ```
 src/
   main.tsx        # Entry point
-  App/            # Main App component
-public/           # Static assets
+  components/     # One folder per component
+  data/           # One folder per person
+  people/         # Loads src/data
 vite.config.ts    # Vite configuration
 tsconfig.json     # TypeScript configuration
-.oxfmtrc.json     # Oxlint configuration
+.oxfmtrc.json     # Oxfmt configuration
 ```
-
----

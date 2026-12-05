@@ -1,0 +1,38 @@
+.results {
+  text-align: center;
+}
+
+.results__outro {
+  color: var(--color-muted);
+}
+
+.results__list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+  text-align: left;
+  border-top: 1px solid var(--color-border);
+}
+
+.results__list li {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.results__mark {
+  font-weight: 700;
+}
+
+.results__list .right .results__mark {
+  color: var(--color-right);
+}
+
+.results__list .wrong .results__mark {
+  color: var(--color-wrong);
+}
+
+.results__said-by {
+  color: var(--color-muted);
+}
