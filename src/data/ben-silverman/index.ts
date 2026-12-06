@@ -22,6 +22,11 @@ const benSilverman: PersonData = {
   outro: "Are you the real Ben Silverman? Better hope you got all the questions right then...",
   quotes: [
     {
+      text: "My name is Ben",
+      isPerson: true,
+      saidBy: "Ben... probably",
+    },
+    {
       text: "I don't control the railways or the flow of commerce!",
       isPerson: false,
       saidBy: "Margot Robbie as Barbie",

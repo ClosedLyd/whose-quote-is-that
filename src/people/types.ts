@@ -2,7 +2,6 @@ export interface PersonData {
   name: string;
   intro?: Intro;
   outro?: string;
-  otherLabel?: string;
   quotes?: QuoteData[];
 }
 
@@ -11,13 +10,11 @@ export interface Intro {
   text?: string;
 }
 
-export interface QuoteData {
+type QuoteData = {
   text: string;
-  isPerson: boolean;
-  saidBy?: string;
   revealImage?: string;
   note?: string;
-}
+} & ({ isPerson: true; saidBy?: string } | { isPerson: false; saidBy: string });
 
 export type Quote = QuoteData & { id: string };
 
@@ -26,6 +23,5 @@ export interface Person {
   name: string;
   intro?: Intro;
   outro?: string;
-  otherLabel: string;
   quotes: Quote[];
 }

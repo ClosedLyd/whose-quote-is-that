@@ -90,7 +90,6 @@ export const Quiz = ({ person }: QuizProps) => {
         <GuessButtons
           quoteId={current.id}
           personLabel={person.name}
-          otherLabel={person.otherLabel}
           pendingGuess={pendingGuess}
           onGuess={setPendingGuess}
         />

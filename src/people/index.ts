@@ -9,8 +9,6 @@ const personDataByPath = import.meta.glob<PersonData>("../data/*/index.ts", {
 
 const slugFromPath = (path: string) => path.split("/").at(-2) ?? "";
 
-const isDraftFolder = (slug: string) => slug.startsWith("_");
-
 const quoteIdFromText = (text: string) => {
   let djb2Hash = 5381;
   for (let i = 0; i < text.length; i++) {
@@ -19,21 +17,14 @@ const quoteIdFromText = (text: string) => {
   return (djb2Hash >>> 0).toString(36);
 };
 
-const toPerson = (
-  slug: string,
-  { otherLabel = "Someone else", quotes = [], ...rest }: PersonData,
-): Person => ({
+const toPerson = (slug: string, { quotes = [], ...rest }: PersonData): Person => ({
   ...rest,
   slug,
-  otherLabel,
   quotes: quotes.map((quote) => ({ ...quote, id: quoteIdFromText(quote.text) })),
 });
 
 export const people: Person[] = Object.entries(personDataByPath)
-  .map(([path, data]) => ({ slug: slugFromPath(path), data }))
-  .filter(({ slug }) => !isDraftFolder(slug))
-  .map(({ slug, data }) => toPerson(slug, data))
+  .map(([path, data]) => toPerson(slugFromPath(path), data))
   .sort((a, b) => a.name.localeCompare(b.name));
 
-export const whoSaid = (quote: Quote, person: Person) =>
-  quote.isPerson ? person.name : (quote.saidBy ?? person.otherLabel.toLowerCase());
+export const whoSaid = (quote: Quote, person: Person) => quote.saidBy ?? person.name;

@@ -9,7 +9,6 @@ export interface PendingGuess {
 interface GuessButtonsProps {
   quoteId: string;
   personLabel: string;
-  otherLabel: string;
   pendingGuess: PendingGuess | null;
   onGuess: (guess: PendingGuess) => void;
 }
@@ -17,7 +16,6 @@ interface GuessButtonsProps {
 export const GuessButtons = ({
   quoteId,
   personLabel,
-  otherLabel,
   pendingGuess,
   onGuess,
 }: GuessButtonsProps) => (
@@ -30,7 +28,7 @@ export const GuessButtons = ({
           className={pendingGuess?.guessedPerson === guessedPerson ? "chosen" : undefined}
           onClick={() => onGuess({ quoteId, guessedPerson })}
         >
-          {guessedPerson ? personLabel : otherLabel}
+          {guessedPerson ? personLabel : "Someone else"}
         </Button>
       ))}
     </div>
