@@ -81,7 +81,7 @@ const benSilverman: PersonData = {
       note: "Letterboxd review of Interview with the Vampire, April 2022",
     },
     {
-      text: "Also it traumatised my girlfriend, so bonus points for that ;)",
+      text: "Also it traumatised my girlfriend, so bonus points for that",
       isPerson: true,
       revealImage: theSubstanceReview,
       note: "Letterboxd review of The Substance, October 2024",
