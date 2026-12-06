@@ -1,29 +1,29 @@
-.guess-buttons__choices {
+.choices {
   display: flex;
   gap: 0.75rem;
 }
 
-.guess-buttons__choices .button {
+.choice {
   flex: 1;
 }
 
-.guess-buttons .chosen:disabled {
+.guessButtons .chosen:disabled {
   opacity: 1;
   outline: 2px solid var(--color-accent);
   outline-offset: 3px;
 }
 
-.guess-buttons__thinking {
+.thinking {
   text-align: center;
   color: var(--color-muted);
 }
 
-.guess-buttons__thinking::after {
+.thinking::after {
   content: "";
-  animation: guess-buttons-dots 1.2s steps(4) infinite;
+  animation: dots 1.2s steps(4) infinite;
 }
 
-@keyframes guess-buttons-dots {
+@keyframes dots {
   0% {
     content: "";
   }

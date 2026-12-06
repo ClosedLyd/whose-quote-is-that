@@ -58,7 +58,7 @@ A person with no `quotes` is just their intro page.
 ```
 src/
   main.tsx        # Entry point
-  components/     # One folder per component
+  components/     # One folder per component (Name.tsx + Name.module.css)
   data/           # One folder per person
   people/         # Loads src/data
 vite.config.ts    # Vite configuration

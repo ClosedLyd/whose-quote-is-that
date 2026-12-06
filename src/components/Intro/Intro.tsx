@@ -1,7 +1,7 @@
 import type { Person } from "../../people";
 import { Button } from "../Button";
 
-import "./Intro.css";
+import styles from "./Intro.module.css";
 
 interface IntroProps {
   intro: Person["intro"];
@@ -10,9 +10,9 @@ interface IntroProps {
 }
 
 export const Intro = ({ intro, canStart, onStart }: IntroProps) => (
-  <section className="intro">
+  <section className={styles.intro}>
     {intro?.title && <h1>{intro.title}</h1>}
-    {intro?.text && <p className="intro__text">{intro.text}</p>}
+    {intro?.text && <p className={styles.text}>{intro.text}</p>}
     {canStart && <Button onClick={onStart}>Start</Button>}
   </section>
 );

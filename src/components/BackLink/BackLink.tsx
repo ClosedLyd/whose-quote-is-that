@@ -1,9 +1,9 @@
 import { Link } from "../Link";
 
-import "./BackLink.css";
+import styles from "./BackLink.module.css";
 
 export const BackLink = () => (
-  <nav className="back-link">
+  <nav className={styles.backLink}>
     <Link href="#/">← Back</Link>
   </nav>
 );

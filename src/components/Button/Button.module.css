@@ -13,12 +13,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.button--primary {
+.primary {
   background: var(--color-accent);
   color: var(--color-accent-text);
 }
 
-.button--secondary {
+.secondary {
   background: transparent;
   color: var(--color-muted);
   border-color: var(--color-border);

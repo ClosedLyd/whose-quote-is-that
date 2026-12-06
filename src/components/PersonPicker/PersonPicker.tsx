@@ -1,7 +1,7 @@
 import type { Person } from "../../people";
 import { Link } from "../Link";
 
-import "./PersonPicker.css";
+import styles from "./PersonPicker.module.css";
 
 interface PersonPickerProps {
   people: Person[];
@@ -9,13 +9,13 @@ interface PersonPickerProps {
 }
 
 export const PersonPicker = ({ people, unknownSlug }: PersonPickerProps) => (
-  <section className="person-picker">
+  <section className={styles.personPicker}>
     <h1>Whose quiz is it?</h1>
-    {unknownSlug && <p className="person-picker__unknown">No quiz called “{unknownSlug}”.</p>}
-    <ul className="person-picker__list">
+    {unknownSlug && <p className={styles.unknown}>No quiz called “{unknownSlug}”.</p>}
+    <ul className={styles.list}>
       {people.map((p) => (
         <li key={p.slug}>
-          <Link className="person-picker__link" href={`#/${encodeURIComponent(p.slug)}`}>
+          <Link className={styles.link} href={`#/${encodeURIComponent(p.slug)}`}>
             {p.name}
           </Link>
         </li>

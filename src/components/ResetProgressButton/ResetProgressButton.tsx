@@ -1,13 +1,13 @@
 import { Button } from "../Button";
 
-import "./ResetProgressButton.css";
+import styles from "./ResetProgressButton.module.css";
 
 interface ResetProgressButtonProps {
   onReset: () => void;
 }
 
 export const ResetProgressButton = ({ onReset }: ResetProgressButtonProps) => (
-  <p className="reset-progress">
+  <p className={styles.resetProgress}>
     <Button
       variant="secondary"
       onClick={() => {

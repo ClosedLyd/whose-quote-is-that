@@ -3,7 +3,7 @@ import { clsx } from "clsx";
 import type { Quote } from "../../people";
 import type { Guesses } from "../../progress";
 
-import "./QuestionIndicators.css";
+import styles from "./QuestionIndicators.module.css";
 
 interface QuestionIndicatorsProps {
   quotes: Quote[];
@@ -20,7 +20,7 @@ export const QuestionIndicators = ({
   isThinking,
   justAnsweredQuoteId,
 }: QuestionIndicatorsProps) => (
-  <ol className="question-indicators">
+  <ol className={styles.questionIndicators}>
     {quotes.map((q, i) => {
       const isAnswered = q.id in guesses;
       const isCorrect = guesses[q.id] === q.isPerson;
@@ -30,10 +30,10 @@ export const QuestionIndicators = ({
           key={q.id}
           title={`Question ${i + 1}`}
           className={clsx(
-            isAnswered && (isCorrect ? "right" : "wrong"),
-            isCurrent && "current",
-            isCurrent && isThinking && "thinking",
-            q.id === justAnsweredQuoteId && "just-answered",
+            isAnswered && (isCorrect ? styles.right : styles.wrong),
+            isCurrent && styles.current,
+            isCurrent && isThinking && styles.thinking,
+            q.id === justAnsweredQuoteId && styles.justAnswered,
           )}
         >
           {isAnswered ? (isCorrect ? "✓" : "✗") : ""}

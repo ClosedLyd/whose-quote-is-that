@@ -1,9 +1,9 @@
-import "./QuoteCard.css";
+import styles from "./QuoteCard.module.css";
 
 interface QuoteCardProps {
   text: string;
 }
 
 export const QuoteCard = ({ text }: QuoteCardProps) => (
-  <blockquote className="quote-card">“{text}”</blockquote>
+  <blockquote className={styles.quoteCard}>“{text}”</blockquote>
 );
