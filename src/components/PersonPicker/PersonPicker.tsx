@@ -9,7 +9,7 @@ interface PersonPickerProps {
 
 export const PersonPicker = ({ people, unknownSlug }: PersonPickerProps) => (
   <section className="person-picker">
-    <h1>Pick the person you're here to play</h1>
+    <h1>Whose quiz is it?</h1>
     {unknownSlug && <p className="person-picker__unknown">No quiz called “{unknownSlug}”.</p>}
     <ul className="person-picker__list">
       {people.map((p) => (
