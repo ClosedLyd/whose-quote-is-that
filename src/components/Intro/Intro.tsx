@@ -1,5 +1,6 @@
 import type { Person } from "../../people";
 import { Button } from "../Button";
+
 import "./Intro.css";
 
 interface IntroProps {

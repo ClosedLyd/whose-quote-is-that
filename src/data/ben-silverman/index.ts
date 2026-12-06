@@ -1,19 +1,19 @@
 import type { PersonData } from "../../people";
-import theNunIiReview from "./the-nun-ii-review.webp";
 import adolfHitlerQuote from "./adolf-hitler-quote.webp";
-import williamShakespeareQuote from "./william-shakespeare-quote.webp";
-import twoWeeksNoticeReview from "./two-weeks-notice-review.webp";
-import theLifeOfChuckReview from "./the-life-of-chuck-review.webp";
-import theFallGuyReview from "./the-fall-guy-review.webp";
-import interviewWithTheVampireReview from "./interview-with-the-vampire-review.webp";
-import zohranMamdaniQuote from "./zohran-mamdani-quote.webp";
+import arrivalLouiseBanksQuote from "./arrival-louise-banks-quote.webp";
 import barbieQuote from "./barbie-quote.webp";
 import gtaVFranklinQuote from "./gta-v-franklin-quote.webp";
-import arrivalLouiseBanksQuote from "./arrival-louise-banks-quote.webp";
+import interviewWithTheVampireReview from "./interview-with-the-vampire-review.webp";
 import ronSwansonQuote from "./ron-swanson-quote.webp";
+import theFallGuyReview from "./the-fall-guy-review.webp";
+import theLifeOfChuckReview from "./the-life-of-chuck-review.webp";
+import theNunIiReview from "./the-nun-ii-review.webp";
 import theSubstanceReview from "./the-substance-review.webp";
+import twoWeeksNoticeReview from "./two-weeks-notice-review.webp";
+import williamShakespeareQuote from "./william-shakespeare-quote.webp";
+import zohranMamdaniQuote from "./zohran-mamdani-quote.webp";
 
-const benSilverman: PersonData = {
+export const person: PersonData = {
   name: "Ben Silverman",
   intro: {
     title: "Who said it: Ben Silverman or someone else?",
@@ -106,5 +106,3 @@ const benSilverman: PersonData = {
     },
   ],
 };
-
-export default benSilverman;

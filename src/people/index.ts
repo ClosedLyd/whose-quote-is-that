@@ -4,7 +4,7 @@ export type { Person, PersonData, Quote } from "./types";
 
 const personDataByPath = import.meta.glob<PersonData>("../data/*/index.ts", {
   eager: true,
-  import: "default",
+  import: "person",
 });
 
 const slugFromPath = (path: string) => path.split("/").at(-2) ?? "";

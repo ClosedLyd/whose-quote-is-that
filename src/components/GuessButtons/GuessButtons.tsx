@@ -1,5 +1,8 @@
-import "./GuessButtons.css";
+import { clsx } from "clsx";
+
 import { Button } from "../Button";
+
+import "./GuessButtons.css";
 
 export interface PendingGuess {
   quoteId: string;
@@ -25,7 +28,7 @@ export const GuessButtons = ({
         <Button
           key={String(guessedPerson)}
           disabled={pendingGuess !== null}
-          className={pendingGuess?.guessedPerson === guessedPerson ? "chosen" : undefined}
+          className={clsx(pendingGuess?.guessedPerson === guessedPerson && "chosen")}
           onClick={() => onGuess({ quoteId, guessedPerson })}
         >
           {guessedPerson ? personLabel : "Someone else"}

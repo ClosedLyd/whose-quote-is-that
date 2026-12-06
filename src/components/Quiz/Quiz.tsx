@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+
 import { type Person, whoSaid } from "../../people";
 import { useProgress } from "../../progress";
 import { usePreloadImage } from "../../usePreloadImage";

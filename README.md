@@ -10,7 +10,7 @@ Add a folder under `src/data/` with an `index.ts` and any images it uses:
 import type { PersonData } from "../../people";
 import source from "./source.webp";
 
-const alexSmith: PersonData = {
+export const person: PersonData = {
   name: "Alex Smith",
   intro: { title: "Who said it?", text: "Happy birthday!" },
   outro: "Thanks for playing!",
@@ -24,8 +24,6 @@ const alexSmith: PersonData = {
     },
   ],
 };
-
-export default alexSmith;
 ```
 
 A person with no `quotes` is just their intro page.

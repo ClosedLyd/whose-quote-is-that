@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+
 import { people } from "../../people";
 import { BackLink } from "../BackLink";
 import { PersonPicker } from "../PersonPicker";
 import { Quiz } from "../Quiz";
+
 import "./App.css";
 
 const readPersonSlugFromHash = () => decodeURIComponent(window.location.hash.replace(/^#\/?/, ""));

@@ -1,5 +1,8 @@
+import { clsx } from "clsx";
+
 import type { Quote } from "../../people";
 import type { Guesses } from "../../progress";
+
 import "./QuestionIndicators.css";
 
 interface QuestionIndicatorsProps {
@@ -22,14 +25,17 @@ export const QuestionIndicators = ({
       const isAnswered = q.id in guesses;
       const isCorrect = guesses[q.id] === q.isPerson;
       const isCurrent = q.id === currentQuoteId;
-      const classes = [
-        isAnswered ? (isCorrect ? "right" : "wrong") : "",
-        isCurrent ? "current" : "",
-        isCurrent && isThinking ? "thinking" : "",
-        q.id === justAnsweredQuoteId ? "just-answered" : "",
-      ];
       return (
-        <li key={q.id} className={classes.filter(Boolean).join(" ")} title={`Question ${i + 1}`}>
+        <li
+          key={q.id}
+          title={`Question ${i + 1}`}
+          className={clsx(
+            isAnswered && (isCorrect ? "right" : "wrong"),
+            isCurrent && "current",
+            isCurrent && isThinking && "thinking",
+            q.id === justAnsweredQuoteId && "just-answered",
+          )}
+        >
           {isAnswered ? (isCorrect ? "✓" : "✗") : ""}
         </li>
       );

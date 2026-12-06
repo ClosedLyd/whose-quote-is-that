@@ -1,5 +1,6 @@
-import "./ResetProgressButton.css";
 import { Button } from "../Button";
+
+import "./ResetProgressButton.css";
 
 interface ResetProgressButtonProps {
   onReset: () => void;

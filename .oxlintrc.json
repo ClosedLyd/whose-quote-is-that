@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["unicorn", "typescript", "oxc", "import"],
+  "rules": {
+    "import/no-default-export": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": [
+              "*",
+              "!*.css",
+              "!*.webp",
+              "!*.png",
+              "!*.jpg",
+              "!*.jpeg",
+              "!*.gif",
+              "!*.svg",
+              "!*.avif"
+            ],
+            "importNames": ["default"],
+            "message": "Use a named import instead."
+          }
+        ]
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["vite.config.ts"],
+      "rules": {
+        "import/no-default-export": "off",
+        "no-restricted-imports": "off"
+      }
+    }
+  ]
+}

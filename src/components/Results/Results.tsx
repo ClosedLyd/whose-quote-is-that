@@ -1,6 +1,7 @@
 import { type Person, whoSaid } from "../../people";
 import type { Guesses } from "../../progress";
 import { Button } from "../Button";
+
 import "./Results.css";
 
 interface ResultsProps {

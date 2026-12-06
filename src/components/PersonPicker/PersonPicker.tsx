@@ -1,5 +1,6 @@
 import type { Person } from "../../people";
 import { Link } from "../Link";
+
 import "./PersonPicker.css";
 
 interface PersonPickerProps {
